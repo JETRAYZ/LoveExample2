@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for you</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400..700&family=Reenie+Beanie&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #991B1B;
+      /* Deep Red */
+      --cream-bg: rgba(153, 27, 27, 0.85);
+      --ink: #FFFFFF;
+      --ink-muted: #FECACA;
+      --ink-light: #EF4444;
+      --rose: #F87171;
+      --rose-pale: #7F1D1D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--cream);
+    }
+
+    body {
+      font-family: 'Caveat', cursive;
+      color: var(--ink);
+      background-color: var(--cream-bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BACKGROUND MEDIA */
+    #bg-media {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: top center;
+      z-index: -2;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .reenie {
+      font-family: 'Reenie Beanie', cursive;
+      font-weight: bold;
+    }
+
+    .caveat {
+      font-family: 'Caveat', cursive;
+      font-weight: bold;
+    }
+
+    .section {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem;
+      text-align: center;
+    }
+
+    .divider {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    /* 1. GIFT BOX ENTRANCE (REPLACED LOGIN) */
+    #gate-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(127, 29, 29, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+      overflow: hidden;
+    }
+
+    .gift-container {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .gift-container:hover {
+      transform: scale(1.05);
+    }
+
+    .flower-bouquet {
+      width: 240px;
+      height: 240px;
+      position: relative;
+      animation: wiggle 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.25));
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(5deg) scale(1.02); }
+      30% { transform: rotate(-5deg) scale(1.02); }
+      45% { transform: rotate(3deg) scale(1.02); }
+      60% { transform: rotate(-3deg) scale(1.02); }
+      75% { transform: rotate(0deg) scale(1); }
+    }
+
+    .gift-hint {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      animation: gentleFade 2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFade {
+      0%, 100% { opacity: 0.5; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-5px); }
+    }
+
+    .gift-opened .flower-bouquet {
+      animation: openBox 1s forwards;
+    }
+
+    @keyframes openBox {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-6px);
+      }
+
+      75% {
+        transform: translateX(6px);
+      }
+    }
+
+    /* 2. MUSIC SCREEN */
+    #music-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 15vh;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .music-hint {
+      font-size: 2rem;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+    }
+
+    .play-btn {
+      cursor: pointer;
+      background: var(--rose-pale);
+      border: 1px solid var(--rose);
+      border-radius: 50%;
+      padding: 25px;
+      outline: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(192, 112, 106, 0.2);
+    }
+
+    .play-btn svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .reel {
+      transform-origin: center;
+    }
+
+    .playing .reel {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* MINI PLAYER */
+    #mini-player {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 80;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease;
+      cursor: pointer;
+      padding: 10px 15px;
+    }
+
+    #mini-player.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mini-player-text {
+      font-size: 1.6rem;
+      color: var(--ink-muted);
+    }
+
+    /* 3. HERO */
+    #hero {
+      text-align: left;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero-glass {
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease 0.5s;
+    }
+
+    #hero.visible .hero-glass {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-label {
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.2em;
+    }
+
+    .hero-name {
+      font-size: clamp(5rem, 14vw, 7rem);
+      line-height: 1.1;
+      margin: 1rem 0;
+    }
+
+    .hero-sub {
+      font-size: 2.2rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-arrow {
+      margin-top: 3.5rem;
+      opacity: 0;
+      transition: opacity 1.5s ease 1.5s;
+    }
+
+    #hero.visible .hero-arrow {
+      opacity: 1;
+    }
+
+    /* 4. LETTER */
+    #letter {
+      text-align: left;
+    }
+
+    .letter-container {
+      transform: rotate(-0.4deg);
+      background: var(--cream);
+      border: 1px solid var(--ink-light);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .postage-stamp-wrap {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .letter-greeting {
+      font-size: 3rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-body {
+      font-size: 1.8rem;
+      line-height: 2.4;
+      color: var(--ink);
+      white-space: pre-wrap;
+      min-height: 150px;
+    }
+
+    .letter-sig {
+      font-size: 1.8rem;
+      color: #991B1B;
+      text-align: right;
+      margin-top: 2rem;
+      font-style: italic;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    /* 5. PHOTO WALL */
+    .section-label {
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.2em;
+      text-align: left;
+    }
+
+    .section-title {
+      font-size: 3.5rem;
+      color: var(--ink);
+      text-align: left;
+      margin-bottom: 3rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .polaroid {
+      background: #FFFDF9;
+      border: 1px solid var(--ink-light);
+      padding: 10px 10px 44px 10px;
+      transform: translateY(14px) rotate(var(--rot, 0deg));
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.5s ease, filter 0.5s ease;
+    }
+
+    .polaroid.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--rot, 0deg));
+    }
+
+    .polaroid:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      z-index: 10;
+      position: relative;
+    }
+
+    .photo-area {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: var(--ink-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      font-size: 2.8rem;
+      color: #000000;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* 6. LOVE COUNTER */
+    .counter-heart-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .counter-text {
+      font-size: 3.2rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .counter-sub {
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* 7. TIMELINE */
+    #timeline {
+      text-align: left;
+    }
+
+    .timeline-container {
+      position: relative;
+      padding-left: 24px;
+      margin-top: 3rem;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 3px;
+      width: 1px;
+      border-left: 1px dashed var(--ink-light);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-dot-wrap {
+      position: absolute;
+      left: -24px;
+      top: 6px;
+    }
+
+    .timeline-date {
+      font-size: 1.6rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-title {
+      font-size: 2rem;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-desc {
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .timeline-preview {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      width: 150px;
+      height: 150px;
+      background: white;
+      padding: 5px 5px 25px 5px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 50;
+    }
+
+    .timeline-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .timeline-item:hover .timeline-preview {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) scale(1) rotate(-3deg);
+    }
+
+    /* 8. CLOSING */
+    #closing {
+      padding-top: 8rem;
+      padding-bottom: 6rem;
+      text-align: center;
+    }
+
+    .closing-main {
+      font-size: clamp(3.5rem, 12vw, 6.5rem);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      display: inline-block;
+    }
+
+    .closing-sub {
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      margin-top: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .closing-svg-wrapper {
+      margin: 1.5rem auto;
+      max-width: 300px;
+    }
+
+    .closing-hint {
+      font-size: 1.5rem;
+      color: var(--ink-light);
+      margin-top: 4rem;
+    }
+
+    .draw-line {
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+      transition: stroke-dashoffset 1.5s ease;
+    }
+
+    #closing.visible .draw-line {
+      stroke-dashoffset: 0;
+    }
+
+    /* EASTER EGG */
+    #easter-egg {
+      position: fixed;
+      inset: 0;
+      background: var(--cream-bg);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    #easter-egg.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .secret-msg {
+      font-size: 3rem;
+      color: var(--ink);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .secret-hint {
+      font-size: 1.5rem;
+      color: var(--ink-muted);
+    }
+
+    /* ADDITIONAL ANIMATIONS */
+    @keyframes gentleDrift {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes arrowBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(12px);
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.3;
+      }
+
+      90% {
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: translateY(-50px) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatNote {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(-10deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.6;
+      }
+
+      80% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translate(calc(var(--dir, 1) * 30px), -80px) scale(1.2) rotate(15deg);
+        opacity: 0;
+      }
+    }
+
+    /* Apply animations to elements */
+    .hero-name,
+    .counter-heart-wrap,
+    .timeline-dot-wrap {
+      animation: gentleDrift 5s ease-in-out infinite;
+    }
+
+    .wax-seal {
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .hero-arrow {
+      animation: arrowBounce 3s ease-in-out infinite;
+    }
+
+    .cassette-svg {
+      animation: gentleDrift 6s ease-in-out infinite;
+    }
+
+    /* Floating Head Particles */
+    .floating-head {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 1100;
+      opacity: 0.8;
+      animation: driftHead var(--duration) linear infinite;
+    }
+
+    @keyframes driftHead {
+      0% {
+        transform: translate(0, 100vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(var(--drift), -15vh) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Wavy line drawing effect */
+    .divider path {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 2.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .divider.visible path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Background Particles Container */
+    #particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1100;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      opacity: 0;
+      stroke: var(--ink-light);
+      fill: none;
+      animation: floatUp var(--duration, 15s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Music notes */
+    .floating-note {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 85;
+      animation: floatNote 3s ease-out forwards;
+    }
+
+    /* Enhanced Polaroid Stack */
+    .photo-stack-container {
+      position: relative;
+      height: 400px;
+      width: 100%;
+      max-width: 350px;
+      margin: 4rem auto;
+      perspective: 1000px;
+    }
+
+    .photo-stack-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #FFFDF9;
+      border: 1px solid var(--ink-light);
+      padding: 10px 10px 60px 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      user-select: none;
+      transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0));
+      z-index: var(--zi, 1);
+    }
+
+    .photo-stack-item.swiped {
+      transform: translateX(120%) rotate(20deg) scale(0.8) !important;
+      opacity: 0;
+      z-index: 100 !important;
+    }
+
+    /* Scratch-off Card */
+    #scratch-section {
+      padding: 4rem 0;
+    }
+
+    .scratch-container {
+      position: relative;
+      width: 300px;
+      height: 180px;
+      margin: 2rem auto;
+      background: var(--rose-pale);
+      border: 2px dashed var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .scratch-message {
+      font-size: 2rem;
+      color: var(--rose);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+
+    /* Heart Pop */
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 3000;
+      /* Over everything including gate */
+      animation: heartPopAnim var(--dur, 0.8s) ease-out forwards;
+    }
+
+    @keyframes heartPopAnim {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--s)) rotate(var(--r));
+        opacity: 0;
+      }
+    }
+
+    /* Starry Night */
+    #starry-night {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: radial-gradient(circle at bottom, #2C2825 0%, #1C1917 100%);
+      overflow: hidden;
+      margin-top: 4rem;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: var(--op);
+      animation: twinkle var(--dur) infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.2;
+      }
+
+      100% {
+        opacity: 0.8;
+      }
+    }
+
+    /* Music Visualizer Pulse */
+    .playing .cassette-svg {
+      animation: pulseMusic 2s ease-in-out infinite !important;
+    }
+
+    @keyframes pulseMusic {
+
+      0%,
+      100% {
+        transform: scale(1) translateY(0);
+      }
+
+      50% {
+        transform: scale(1.05) translateY(-5px);
+      }
+    }
+
+    /* Floating Bottle */
+    #floating-bottle {
+      position: fixed;
+      right: 20px;
+      bottom: 100px;
+      width: 60px;
+      height: 100px;
+      z-index: 70;
+      transition: all 0.5s ease;
+      cursor: pointer;
+      animation: driftBottle 4s ease-in-out infinite;
+    }
+
+    @keyframes driftBottle {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(5deg);
+      }
+    }
+
+    #bottle-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .bottle-content {
+      background: var(--cream);
+      padding: 3rem;
+      max-width: 400px;
+      border: 2px solid var(--ink-light);
+      transform: rotate(-1deg);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    #photo-stack-section .caveat {
+      font-size: 2.5rem;
+      color: #FFFFFF;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- EDIT: BACKGROUND MEDIA (Image or Video) -->
+  <img id="bg-media" src="../images/png7.jpg" alt="">
+  <!-- <video id="bg-media" autoplay loop muted playsinline>
+    <source src="YOUR_VIDEO_URL.mp4" type="video/mp4">
+  </video> -->
+
+  <div id="particles-container"></div>
+  <div id="bottle-popup">
+    <div class="bottle-content caveat">
+      <h2 class="reenie" style="font-size: 3rem; margin-bottom: 1rem;">a message for you</h2>
+      <p style="font-size: 1.8rem; line-height: 1.6;">you are the most amazing person i have ever met. thank you for
+        choosing me every single day. i love you more than words can say.</p>
+      <button onclick="document.getElementById('bottle-popup').style.display='none'"
+        style="margin-top: 2rem; background: none; border: 1px solid var(--rose); color: var(--rose); padding: 5px 15px; cursor: pointer;"
+        class="caveat">close</button>
+    </div>
+  </div>
+  <div id="floating-bottle" style="display:none;"
+    onclick="document.getElementById('bottle-popup').style.display='flex'">
+    <svg viewBox="0 0 100 150" width="60" height="100">
+      <path d="M35 20 L65 20 L65 40 L80 60 L80 130 L20 130 L20 60 L35 40 Z" fill="rgba(255,255,255,0.4)"
+        stroke="var(--ink-light)" stroke-width="2" />
+      <rect x="40" y="10" width="20" height="15" fill="#8B4513" rx="2" />
+      <path d="M30 70 L70 70 M30 85 L70 85 M30 100 L50 100" stroke="var(--rose)" stroke-width="1"
+        stroke-linecap="round" />
+    </svg>
+  </div>
+
+
+  <!-- SECTION 1 - GIFT ENTRANCE -->
+  <div id="gate-screen">
+    <div class="gift-container" id="gift-trigger">
+      <div class="flower-bouquet">
+        <svg viewBox="0 0 200 240" width="240" height="240">
+          <!-- Wrapper/Paper -->
+          <path d="M60 180 L140 180 L170 80 L30 80 Z" fill="#FDE6E9" stroke="#F87171" stroke-width="1" />
+          <path d="M100 180 L80 230 M100 180 L120 230" stroke="#84CC16" stroke-width="3" stroke-linecap="round" />
+          
+          <!-- Stems -->
+          <path d="M100 180 L70 100 M100 180 L100 80 M100 180 L130 100" stroke="#84CC16" stroke-width="2.5" />
+          
+          <!-- Flowers -->
+          <!-- Center Rose -->
+          <circle cx="100" cy="70" r="22" fill="#EF4444" />
+          <circle cx="100" cy="70" r="14" fill="#DC2626" />
+          <circle cx="100" cy="70" r="6" fill="#B91C1C" />
+          
+          <!-- Left Rose -->
+          <circle cx="65" cy="95" r="20" fill="#F87171" />
+          <circle cx="65" cy="95" r="12" fill="#EF4444" />
+          
+          <!-- Right Rose -->
+          <circle cx="135" cy="95" r="20" fill="#F87171" />
+          <circle cx="135" cy="95" r="12" fill="#EF4444" />
+          
+          <!-- Small flowers -->
+          <circle cx="85" cy="115" r="10" fill="white" />
+          <circle cx="85" cy="115" r="4" fill="#FDE047" />
+          
+          <circle cx="115" cy="115" r="10" fill="white" />
+          <circle cx="115" cy="115" r="4" fill="#FDE047" />
+
+          <!-- Ribbon -->
+          <rect x="75" y="175" width="50" height="10" fill="#FACC15" rx="2" />
+          <path d="M100 180 L80 165 M100 180 L120 165" stroke="#FACC15" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="gift-hint">tap tap</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 - MUSIC SCREEN -->
+  <div id="music-screen">
+    <svg class="cassette-svg" viewBox="0 0 120 80" width="120" height="80" fill="none" style="margin-bottom: 2rem;">
+      <rect x="4" y="4" width="112" height="72" rx="6" stroke="var(--rose)" stroke-width="2" />
+      <rect x="30" y="25" width="60" height="25" rx="3" stroke="var(--rose)" stroke-width="1.5" />
+      <g class="reel" style="transform-origin: 42px 37.5px;">
+        <circle cx="42" cy="37.5" r="8" stroke="var(--rose)" stroke-width="1.5" />
+        <line x1="42" y1="29.5" x2="42" y2="45.5" stroke="var(--rose)" stroke-width="1.2" />
+        <line x1="34" y1="37.5" x2="50" y2="37.5" stroke="var(--rose)" stroke-width="1.2" />
+      </g>
+      <g class="reel" style="transform-origin: 78px 37.5px;">
+        <circle cx="78" cy="37.5" r="8" stroke="var(--rose)" stroke-width="1.5" />
+        <line x1="78" y1="29.5" x2="78" y2="45.5" stroke="var(--rose)" stroke-width="1.2" />
+        <line x1="70" y1="37.5" x2="86" y2="37.5" stroke="var(--rose)" stroke-width="1.2" />
+      </g>
+      <path d="M15 65 L105 65" stroke="var(--rose)" stroke-width="1.2" />
+      <path d="M20 12 L100 12" stroke="var(--rose)" stroke-width="0.5" stroke-dasharray="2 4" />
+    </svg>
+    <div class="music-hint caveat">press play before you read this</div>
+    <button class="play-btn" id="play-btn">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" id="play-icon-svg">
+        <path d="M10 7 L21 14 L10 21 Z" stroke="#C0706A" stroke-width="1.5" stroke-linejoin="round" />
+      </svg>
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" id="pause-icon-svg" style="display:none;">
+        <rect x="9" y="8" width="3" height="12" stroke="#C0706A" stroke-width="1.5" />
+        <rect x="16" y="8" width="3" height="12" stroke="#C0706A" stroke-width="1.5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- MINI PLAYER -->
+  <div id="mini-player">
+    <svg id="mini-player-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <ellipse cx="6" cy="12" rx="2.5" ry="2" fill="#9C8E85" />
+      <path d="M8.5 12 L8.5 3 C8.5 3 10 3 12 5" stroke="#9C8E85" stroke-width="1.2" fill="none" />
+    </svg>
+    <span class="mini-player-text caveat">our song</span>
+  </div>
+
+  <!-- SECTION 3 - HERO -->
+  <section id="hero" class="section">
+    <div class="hero-glass">
+      <div class="hero-label caveat">for my Love</div>
+      <div class="hero-name reenie">Happy 2nd Anniversary</div>
+      <div class="hero-sub reenie">the best part of my every day.</div>
+    </div>
+    <div class="hero-arrow">
+      <svg width="30" height="100" viewBox="0 0 30 100" fill="none">
+        <path d="M15 2 L15 98 M5 88 L15 98 L25 88" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <!-- SECTION 4 - LETTER -->
+  <section id="letter" class="section">
+    <div class="letter-container">
+      <div class="postage-stamp-wrap">
+        <svg class="postage-stamp" width="48" height="58" viewBox="0 0 48 58" fill="none">
+          <rect x="2" y="2" width="44" height="54" stroke="#D4C9BE" stroke-width="1" stroke-dasharray="2 2" />
+          <rect x="6" y="6" width="36" height="46" stroke="#D4C9BE" stroke-width="0.8" />
+          <path
+            d="M24 35 C24 35 16 29 16 24 C16 21.5 18 20 20.5 20 C22 20 23.5 21 24 22.5 C24.5 21 26 20 27.5 20 C30 20 32 21.5 32 24 C32 29 24 35 24 35Z"
+            stroke="#C0706A" stroke-width="0.8" fill="none" />
+        </svg>
+      </div>
+      <!-- EDIT: name -->
+      <div class="letter-greeting reenie">hey babe,</div>
+      <div class="letter-body reenie"><span id="letter-body-text"></span><svg id="type-cursor" width="10" height="2"
+          viewBox="0 0 10 2" fill="none" style="vertical-align: baseline; margin-left: 2px; transition: opacity 0.5s;">
+          <path d="M0 1 L10 1" stroke="#1C1917" stroke-width="1.5" />
+        </svg></div>
+      <!-- EDIT: signature -->
+      <div class="letter-sig caveat" id="letter-sig">- yours always</div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <!-- SECTION 5 - PHOTO WALL -->
+  <section id="gallery" class="section">
+    <div class="section-label caveat">our memories</div>
+    <div class="section-title reenie">us.</div>
+    <div class="photo-stack-container" id="photo-stack">
+      <!-- Polaroid 4 -->
+      <div class="photo-stack-item" style="--r: -1.8deg; --x: 10px; --y: 15px; z-index: 1;">
+        <div class="photo-area">
+          <img src="../images/png4.jpg" alt=""
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M4 32 L16 16 L24 24 L32 12 L36 32 Z" stroke="#D4C9BE" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" stroke="#D4C9BE" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="photo-caption reenie">favorite moment</div>
+      </div>
+      <!-- Polaroid 3 -->
+      <div class="photo-stack-item" style="--r: 1.5deg; --x: -5px; --y: 10px; z-index: 2;">
+        <div class="photo-area">
+          <img src="../images/png3.jpg" alt=""
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M4 32 L16 16 L24 24 L32 12 L36 32 Z" stroke="#D4C9BE" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" stroke="#D4C9BE" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="photo-caption reenie">always you</div>
+      </div>
+      <!-- Polaroid 2 -->
+      <div class="photo-stack-item" style="--r: 3.2deg; --x: 5px; --y: 5px; z-index: 3;">
+        <div class="photo-area">
+          <img src="../images/png2.jpg" alt=""
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M4 32 L16 16 L24 24 L32 12 L36 32 Z" stroke="#D4C9BE" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" stroke="#D4C9BE" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="photo-caption reenie">smile</div>
+      </div>
+      <!-- Polaroid 1 -->
+      <div class="photo-stack-item" style="--r: -2.5deg; --x: 0; --y: 0; z-index: 4;">
+        <div class="photo-area">
+          <img src="../images/png1.jpg" alt=""
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M4 32 L16 16 L24 24 L32 12 L36 32 Z" stroke="#D4C9BE" stroke-width="1.2" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" stroke="#D4C9BE" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="photo-caption reenie">that one day</div>
+      </div>
+    </div>
+    <div class="caveat" style="font-size: 1.4rem; color: var(--ink-light); margin-top: -2rem;">click to flip</div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <section id="scratch-section" class="section">
+    <div class="section-label caveat">a little fun</div>
+    <div class="section-title reenie">scratch for a surprise.</div>
+    <div class="scratch-container">
+      <div class="scratch-message reenie">I LOVE YOU<br>SO MUCH</div>
+      <canvas id="scratch-canvas" width="300" height="180"></canvas>
+    </div>
+    <div class="caveat" style="font-size: 1.4rem; color: var(--ink-light);">rub to reveal the message</div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <!-- SECTION 6 - LOVE COUNTER -->
+  <section id="counter" class="section">
+    <div class="counter-heart-wrap">
+      <svg width="22" height="20" viewBox="0 0 20 18" fill="none">
+        <path
+          d="M10 16 C10 16 2 10 2 5 C2 2.5 4 1 6.5 1 C8 1 9.5 2 10 3.5 C10.5 2 12 1 13.5 1 C16 1 18 2.5 18 5 C18 10 10 16 10 16Z"
+          stroke="#C0706A" stroke-width="1.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div class="counter-text reenie" id="love-timer">0 days 0 hours 0 minutes</div>
+    <div class="counter-sub caveat">and counting</div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+  <!-- SECTION 7 - TIMELINE -->
+  <section id="timeline" class="section">
+    <div class="section-label caveat">timeline</div>
+    <div class="section-title reenie">our story.</div>
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+      <div class="timeline-item">
+        <div class="timeline-dot-wrap">
+          <svg viewBox="0 0 8 8" width="8" height="8" fill="none">
+            <circle cx="4" cy="4" r="4" fill="#C0706A" />
+          </svg>
+        </div>
+        <div class="timeline-preview"><img src="../images/png1.jpg" alt=""></div>
+        <div class="timeline-date caveat">01.01.2023</div>
+        <div class="timeline-title caveat">the day we met</div>
+        <div class="timeline-desc caveat">where everything started and my life changed forever.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-wrap">
+          <svg viewBox="0 0 8 8" width="8" height="8" fill="none">
+            <circle cx="4" cy="4" r="4" fill="#C0706A" />
+          </svg>
+        </div>
+        <div class="timeline-preview"><img src="../images/png2.jpg" alt=""></div>
+        <div class="timeline-date caveat">14.02.2023</div>
+        <div class="timeline-title caveat">first valentine</div>
+        <div class="timeline-desc caveat">a beautiful night i will never forget.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-wrap">
+          <svg viewBox="0 0 8 8" width="8" height="8" fill="none">
+            <circle cx="4" cy="4" r="4" fill="#C0706A" />
+          </svg>
+        </div>
+        <div class="timeline-preview"><img src="../images/png3.jpg" alt=""></div>
+        <div class="timeline-date caveat">some day</div>
+        <div class="timeline-title caveat">our special moment</div>
+        <div class="timeline-desc caveat">just us and the world standing still.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg width="100%" height="12" viewBox="0 0 580 12" preserveAspectRatio="none">
+      <path d="M0 6 Q72 0 145 6 Q218 12 290 6 Q362 0 435 6 Q507 12 580 6" fill="none" stroke="#D4C9BE"
+        stroke-width="0.8" />
+    </svg>
+  </div>
+
+
+  <!-- SECTION 8 - CLOSING -->
+  <section id="closing" class="section">
+    <h1 class="closing-main caveat" id="final-line">i love you.</h1>
+    <div class="closing-sub reenie">
+      forever and always.<br>just us.
+    </div>
+    <div class="closing-svg-wrapper">
+      <svg width="100%" height="8" viewBox="0 0 300 8" fill="none">
+        <path class="draw-line" d="M0 4 Q 150 0 300 4" stroke="#C0706A" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="closing-hint caveat">triple-click to reveal a secret</div>
+  </section>
+
+  <!-- EASTER EGG -->
+  <div id="easter-egg">
+    <div class="secret-msg reenie">
+      you are the best thing that ever happened to me. thank you for being you.
+    </div>
+    <div class="secret-hint caveat">click anywhere to close</div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const gateScreen = document.getElementById('gate-screen');
+      const giftTrigger = document.getElementById('gift-trigger');
+
+      const openGift = () => {
+        if (giftTrigger.classList.contains('gift-opened')) return;
+        giftTrigger.classList.add('gift-opened');
+
+        // MASSIVE Heart Burst on Open
+        for (let i = 0; i < 150; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart-pop';
+          heart.style.left = '50vw'; heart.style.top = '50vh';
+          // Increase spread to cover entire viewport
+          const tx = (Math.random() - 0.5) * window.innerWidth * 1.5;
+          const ty = (Math.random() - 0.5) * window.innerHeight * 1.5;
+          heart.style.setProperty('--tx', `${tx}px`);
+          heart.style.setProperty('--ty', `${ty}px`);
+          heart.style.setProperty('--s', `${0.5 + Math.random() * 2}`);
+          heart.style.setProperty('--r', `${Math.random() * 720}deg`);
+          heart.style.setProperty('--dur', `${1 + Math.random() * 1.5}s`);
+          heart.innerHTML = `<svg width="30" height="30" viewBox="0 0 20 20" fill="var(--rose)"><path d="M10 16 C10 16 2 10 2 5 C2 2.5 4 1 6.5 1 C8 1 9.5 2 10 3.5 C10.5 2 12 1 13.5 1 C16 1 18 2.5 18 5 C18 10 10 16 10 16Z"/></svg>`;
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 2500);
+        }
+
+        // Vibrate if supported
+        if (window.navigator && window.navigator.vibrate) window.navigator.vibrate([100, 50, 100]);
+
+        setTimeout(() => {
+          gateScreen.style.opacity = '0';
+          setTimeout(() => {
+            gateScreen.style.visibility = 'hidden';
+            window.scrollTo(0, 0);
+          }, 1000);
+        }, 800);
+      };
+
+      if (giftTrigger) {
+        giftTrigger.addEventListener('click', openGift);
+      }
+
+      const musicScreen = document.getElementById('music-screen');
+      const playBtn = document.getElementById('play-btn');
+      const playIconSvg = document.getElementById('play-icon-svg');
+      const pauseIconSvg = document.getElementById('pause-icon-svg');
+      const miniPlayer = document.getElementById('mini-player');
+      const miniPlayerIcon = document.getElementById('mini-player-icon');
+      const audioUrl = "double take.mp3";
+      const audio = new Audio(audioUrl);
+      audio.loop = true;
+      let isPlaying = false;
+      let noteInterval;
+
+      playBtn.addEventListener('click', () => {
+        musicScreen.classList.add('playing');
+        playIconSvg.style.display = 'none';
+        pauseIconSvg.style.display = 'block';
+        audio.play().catch(e => console.log('Audio play blocked:', e));
+        isPlaying = true;
+        if (!noteInterval) noteInterval = setInterval(spawnMusicNote, 1500);
+        updateMiniPlayerIcon();
+
+        // INTENSE WHITE HEART BURST TRANSITION (120 ดวง ฟุ้งๆ)
+        for (let i = 0; i < 120; i++) {
+          setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-pop';
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            const s = 15 + Math.random() * 35;
+            heart.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="white" style="filter:blur(${Math.random() * 1.5}px); opacity:${0.4 + Math.random() * 0.6}"><path d="M10 16 C10 16 2 10 2 5 C2 2.5 4 1 6.5 1 C8 1 9.5 2 10 3.5 C10.5 2 12 1 13.5 1 C16 1 18 2.5 18 5 C18 10 10 16 10 16Z"/></svg>`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+          }, i * 15);
+        }
+
+        setTimeout(() => {
+          musicScreen.style.opacity = '0';
+          setTimeout(() => {
+            musicScreen.style.visibility = 'hidden';
+            miniPlayer.classList.add('visible');
+            document.getElementById('hero').classList.add('visible');
+          }, 1000);
+        }, 1000);
+      });
+
+      miniPlayer.addEventListener('click', () => {
+        if (isPlaying) { audio.pause(); isPlaying = false; clearInterval(noteInterval); noteInterval = null; }
+        else { audio.play(); isPlaying = true; if (!noteInterval) noteInterval = setInterval(spawnMusicNote, 1500); }
+        updateMiniPlayerIcon();
+      });
+
+      function updateMiniPlayerIcon() {
+        if (isPlaying) miniPlayerIcon.innerHTML = '<rect x="4" y="2" width="3" height="12" stroke="#9C8E85" stroke-width="1.5" fill="none"/><rect x="11" y="2" width="3" height="12" stroke="#9C8E85" stroke-width="1.5" fill="none"/>';
+        else miniPlayerIcon.innerHTML = '<ellipse cx="6" cy="12" rx="2.5" ry="2" fill="#9C8E85"/><path d="M8.5 12 L8.5 3 C8.5 3 10 3 12 5" stroke="#9C8E85" stroke-width="1.2" fill="none"/>';
+      }
+
+      const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'letter' && !entry.target.dataset.typed) {
+              // Only start typing if the gate is already hidden
+              if (gateScreen.style.visibility === 'hidden') {
+                entry.target.dataset.typed = "true";
+                setTimeout(startTypewriter, 500);
+              }
+            }
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('#letter, #closing, .divider, .timeline-item').forEach(el => observer.observe(el));
+
+
+      const letterText = "i just wanted to make something special for you.\nno templates. no noise. just a quiet plaสวัสce on the internet that belongs to us.\n\nthank you for being my favorite part of every day.";
+      const letterBody = document.getElementById('letter-body-text');
+      const typeCursor = document.getElementById('type-cursor');
+      const letterSig = document.getElementById('letter-sig');
+      let charIndex = 0;
+
+      const writingSound = new Audio('https://www.soundjay.com/misc/sounds/scribble-1.mp3');
+      writingSound.volume = 0.15;
+
+      function startTypewriter() {
+        if (charIndex === 0) letterBody.innerHTML = ""; // Clear just in case
+        if (charIndex < letterText.length) {
+          if (charIndex === 0) writingSound.play().catch(() => { });
+
+          if (letterText.charAt(charIndex) === '\n') {
+            letterBody.appendChild(document.createElement('br'));
+          } else {
+            letterBody.appendChild(document.createTextNode(letterText.charAt(charIndex)));
+          }
+          charIndex++;
+          setTimeout(startTypewriter, 50 + (Math.random() * 40));
+        } else {
+          writingSound.pause();
+          setTimeout(() => {
+            typeCursor.style.opacity = '0';
+            letterSig.style.opacity = '1';
+          }, 1000);
+        }
+      }
+
+      const startDate = new Date('2023-11-18T00:00:00');
+      function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diff / 1000 / 60) % 60);
+          document.getElementById('love-timer').textContent = `${days} days  ${hours} hours  ${mins} minutes`;
+        }
+        requestAnimationFrame(updateCounter);
+      }
+      requestAnimationFrame(updateCounter);
+
+      function spawnMusicNote() {
+        if (!isPlaying) return;
+        const note = document.createElement('div');
+        note.className = 'floating-note caveat';
+        note.style.left = `${miniPlayer.getBoundingClientRect().left + 40 + (Math.random() * 40 - 20)}px`;
+        note.innerHTML = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><ellipse cx="6" cy="12" rx="2.5" ry="2" fill="#C0706A"/><path d="M8.5 12 L8.5 3 C8.5 3 10 3 12 5" stroke="#C0706A" stroke-width="1.2" fill="none"/></svg>';
+        document.body.appendChild(note);
+        setTimeout(() => { note.remove(); }, 3000);
+      }
+
+      document.addEventListener('click', (e) => {
+        for (let i = 0; i < 5; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart-pop';
+          heart.style.left = `${e.clientX}px`;
+          heart.style.top = `${e.clientY}px`;
+          heart.innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="var(--rose)"><path d="M10 16 C10 16 2 10 2 5 C2 2.5 4 1 6.5 1 C8 1 9.5 2 10 3.5 C10.5 2 12 1 13.5 1 C16 1 18 2.5 18 5 C18 10 10 16 10 16Z"/></svg>`;
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 800);
+        }
+      });
+
+      const stack = document.getElementById('photo-stack');
+      const stackItems = Array.from(stack.querySelectorAll('.photo-stack-item'));
+
+      function refreshStackOrder() {
+        const currentOrder = Array.from(stack.querySelectorAll('.photo-stack-item'));
+        currentOrder.forEach((it, i) => {
+          it.style.zIndex = currentOrder.length - i;
+        });
+      }
+      refreshStackOrder();
+
+      stackItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (item.classList.contains('swiped')) return;
+          item.classList.add('swiped');
+          setTimeout(() => {
+            stack.appendChild(item); // Move to end of DOM (Bottom)
+            refreshStackOrder();
+            item.classList.remove('swiped');
+          }, 600);
+        });
+      });
+
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#D4C9BE'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = '24px Caveat'; ctx.fillStyle = '#9C8E85'; ctx.textAlign = 'center'; ctx.fillText('SCRATCH ME', canvas.width / 2, canvas.height / 2 + 8);
+      let isScratching = false;
+      const scratch = (e) => {
+        if (!isScratching) return;
+        const rect = canvas.getBoundingClientRect();
+        let clientX, clientY;
+
+        if (e.touches && e.touches.length > 0) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.fill();
+      };
+      canvas.addEventListener('mousedown', () => isScratching = true);
+      canvas.addEventListener('touchstart', () => isScratching = true);
+      window.addEventListener('mouseup', () => isScratching = false);
+      window.addEventListener('touchend', () => isScratching = false);
+      canvas.addEventListener('mousemove', scratch);
+      canvas.addEventListener('touchmove', scratch);
+
+
+      const finalLine = document.getElementById('final-line');
+      const easterEgg = document.getElementById('easter-egg');
+      let clickCount = 0;
+      finalLine.addEventListener('click', () => {
+        clickCount++;
+        if (clickCount === 3) { clickCount = 0; easterEgg.classList.add('active'); }
+      });
+      easterEgg.addEventListener('click', () => easterEgg.classList.remove('active'));
+
+      // --- BOTTLE REVEAL ---
+      // --- FLOATING HEADS SYSTEM ---
+      const headUrl = "../images/head.png";
+      function spawnHead() {
+        const head = document.createElement('img');
+        head.src = headUrl;
+        head.onerror = () => { if (head.src.includes('images')) head.src = "../image/head.png"; };
+        head.className = 'floating-head';
+
+        const size = 30 + Math.random() * 40;
+        head.style.width = `${size}px`;
+        head.style.height = 'auto';
+        head.style.left = `${Math.random() * 100}vw`;
+
+        const duration = 15 + Math.random() * 20;
+        head.style.setProperty('--duration', `${duration}s`);
+        head.style.setProperty('--drift', `${(Math.random() * 200) - 100}px`);
+        head.style.setProperty('--rot', `${(Math.random() * 720) - 360}deg`);
+
+        document.body.appendChild(head);
+        setTimeout(() => head.remove(), duration * 1000);
+      }
+
+      // Spawn initial heads
+      for (let i = 0; i < 10; i++) setTimeout(spawnHead, Math.random() * 5000);
+      // Continuous spawning
+      setInterval(spawnHead, 4000);
+
+      // --- FLOATING HEARTS SYSTEM ---
+      function spawnFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'floating-head';
+
+        const size = 15 + Math.random() * 25;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.left = `${Math.random() * 100}vw`;
+
+        // Bright Red Heart
+        heart.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 20 20" fill="#FF0000"><path d="M10 16 C10 16 2 10 2 5 C2 2.5 4 1 6.5 1 C8 1 9.5 2 10 3.5 C10.5 2 12 1 13.5 1 C16 1 18 2.5 18 5 C18 10 10 16 10 16Z"/></svg>`;
+
+        const duration = 8 + Math.random() * 12;
+        heart.style.setProperty('--duration', `${duration}s`);
+        heart.style.setProperty('--drift', `${(Math.random() * 150) - 75}px`);
+        heart.style.setProperty('--rot', `${(Math.random() * 360) - 180}deg`);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+      }
+
+      // Initial burst
+      for (let i = 0; i < 8; i++) setTimeout(spawnFloatingHeart, Math.random() * 4000);
+      // Continuous hearts
+      setInterval(spawnFloatingHeart, 2500);
+
+      // --- BOTTLE REVEAL ---
+      window.addEventListener('scroll', () => {
+        const bottle = document.getElementById('floating-bottle');
+        if (bottle && (window.innerHeight + window.scrollY >= document.body.offsetHeight - 800)) {
+          bottle.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
